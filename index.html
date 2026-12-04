@@ -62,10 +62,13 @@
       </button>
     </div>
   </main>
-  <dialog id="pokemonDialog" data-id="dialog" aria-label="Pokémon details">
-    <div id="dialogContent" data-id="overlay-pokemon-name" class="dialog-content"></div>
+  <dialog id="pokemonDialog" data-id="dialog" aria-label="Pokémon details" onclick="handleDialogClick(event)"
+    onclose="resetDialog()">
+    <div id="dialogContent" data-id="overlay-pokemon-name" class="dialog-content" onpointermove="moveCollector(event)"
+      onpointerleave="resetCollector()"></div>
   </dialog>
   <script src="scripts/api.js"></script>
+  <script src="scripts/collector-material.js"></script>
   <script src="scripts/templates.js"></script>
   <script src="script.js"></script>
 </body>

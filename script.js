@@ -11,11 +11,19 @@ function getPageUrl(size) {
 
 let isLoading = false;
 
+function syncCardButtons() {
+    const cards = document.querySelectorAll('[data-id="card"]');
+    for (let i = 0; i < cards.length; i++) {
+        cards[i].disabled = isLoading || isDetailLoading;
+    }
+}
+
 function setLoading(value) {
     isLoading = value;
     document.getElementById('loadingStatus').hidden = !value;
     document.getElementById('loadMoreButton').disabled = value || !hasMore;
     document.getElementById('pokemonList').setAttribute('aria-busy', '' + value);
+    syncCardButtons();
 }
 
 function matchesAt(text, query, start) {
@@ -55,6 +63,7 @@ function renderPokemon() {
         html += cardTemplate(visiblePokemon[i], i);
     }
     document.getElementById('pokemonList').innerHTML = html;
+    syncCardButtons();
     renderSearchStatus();
     document.getElementById('countLabel').textContent = (searchQuery ? visiblePokemon.length + ' of ' : '') + offset + ' Pokémon';
 }
@@ -105,6 +114,39 @@ function updateSearchInput() {
 
 function searchPokemon() {
     updateSearchInput();
+}
+
+let isDetailLoading = false;
+let selectedIndex = -1;
+let openedIndex = -1;
+
+function openPokemon(index) {
+    if (isLoading || isDetailLoading || index < 0 || index >= visiblePokemon.length) return;
+    selectedIndex = index;
+    openedIndex = index;
+    renderDialog();
+    document.body.classList.add('dialog-open');
+    document.getElementById('pokemonDialog').showModal();
+}
+
+function renderDialog() {
+    const pokemon = visiblePokemon[selectedIndex];
+    document.getElementById('dialogContent').innerHTML = dialogTemplate(pokemon);
+}
+
+function closePokemon() {
+    document.getElementById('pokemonDialog').close();
+}
+
+function resetDialog() {
+    document.body.classList.remove('dialog-open');
+    selectedIndex = -1;
+}
+
+function handleDialogClick(event) {
+    if (event.target === document.getElementById('pokemonDialog')) {
+        closePokemon();
+    }
 }
 
 function usePlaceholder(image) {

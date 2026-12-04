@@ -51,3 +51,7 @@ function cardTemplate(pokemon, index) {
     <span class="type-list d-flex flex-wrap">${getTypeBadges(pokemon)}</span>
   </button></li>`;
 }
+
+function notFoundTemplate() {
+    return '<p data-id="not-found">No match found.</p>';
+}

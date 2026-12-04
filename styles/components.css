@@ -196,3 +196,111 @@
 .type-badge {
   text-transform: capitalize;
 }
+
+
+#loadingStatus {
+  margin: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px 8px;
+  background: #100f16dc;
+}
+
+#loadingStatus[hidden] {
+  display: none;
+}
+
+.pokeball {
+  position: relative;
+  display: block;
+  width: 132px;
+  height: 132px;
+  border: 1px solid #e7c780;
+  border-radius: 50%;
+  background: #111014;
+  box-shadow: inset 0 1px 3px #ffffff65,
+    0 3px 0 #111014,
+    0 5px 0 #69666d,
+    0 9px 16px #0008;
+  overflow: hidden;
+  animation: pokeball-turn 1.2s linear infinite;
+}
+
+.pokeball-top,
+.pokeball-bottom {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  height: 46%;
+  box-shadow: inset 0 1px 2px #ffffff65,
+    inset 0 -3px 6px #0009;
+}
+
+.pokeball-top {
+  top: 0;
+  background:
+    radial-gradient(ellipse at 25% 5%, #e7c78088, transparent 64%),
+    linear-gradient(115deg, #ffffff10, transparent 30%, #ffffff12 48%, transparent 62%),
+    linear-gradient(145deg, #07080b 0%, #565760 22%, #202127 39%, #292a31 52%, #9d9894 66%, #202127 79%, #0c0d10 100%);
+}
+
+.pokeball-bottom {
+  bottom: 0;
+  background:
+    radial-gradient(ellipse at 25% 5%, #ffffff2e, transparent 64%),
+    linear-gradient(115deg, #ffffff12, transparent 35%, #ffffff10 52%, transparent 70%),
+    linear-gradient(145deg, #07080b, #292a31 30%, #202127 50%, #565760 66%, #0c0d10 90%);
+}
+
+.pokeball-seam {
+  position: absolute;
+  left: 0;
+  top: 46%;
+  width: 100%;
+  height: 8%;
+  background: linear-gradient(#292a31, #07080b 30%, #09090b 70%, #565760);
+}
+
+.pokeball-core {
+  position: absolute;
+  left: 35%;
+  top: 35%;
+  width: 30%;
+  height: 30%;
+  border: 3px solid #25232a;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 25%, #f4d99e, #565760 38%, #07080b 75%);
+  box-shadow: 0 0 0 1px #e7c780,
+    inset 0 0 0 3px #ffffff22,
+    0 2px 6px #000b;
+}
+
+.loading-label {
+  padding: 5px 10px;
+  border: 1px solid #ffffff26;
+  border-radius: 12px;
+  background: #17151bd9;
+  color: #e4d8c8;
+}
+
+@keyframes pokeball-turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pokeball {
+    animation: none;
+  }
+
+  .pokemon-card {
+    transition: none;
+  }
+}

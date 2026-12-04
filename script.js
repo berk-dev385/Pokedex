@@ -18,14 +18,45 @@ function setLoading(value) {
     document.getElementById('pokemonList').setAttribute('aria-busy', '' + value);
 }
 
+function matchesAt(text, query, start) {
+    for (let i = 0; i < query.length; i++) {
+        if (text[start + i] !== query[i]) return false;
+    }
+    return true;
+}
+
+function containsText(text, query) {
+    for (let i = 0; i <= text.length - query.length; i++) {
+        if (matchesAt(text, query, i)) return true;
+    }
+    return false;
+}
+
+function getVisiblePokemon() {
+    const matches = [];
+    for (let i = 0; i < loadedPokemon.length; i++) {
+        const pokemon = loadedPokemon[i];
+        if (!searchQuery || containsText(pokemon.name.toLowerCase(), searchQuery)) {
+            matches.push(pokemon);
+        }
+    }
+    return matches;
+}
+
+function renderSearchStatus() {
+    const status = document.getElementById('searchStatus');
+    status.innerHTML = searchQuery && !visiblePokemon.length ? notFoundTemplate() : '';
+}
+
 function renderPokemon() {
-    visiblePokemon = loadedPokemon;
+    visiblePokemon = getVisiblePokemon();
     let html = '';
     for (let i = 0; i < visiblePokemon.length; i++) {
         html += cardTemplate(visiblePokemon[i], i);
     }
     document.getElementById('pokemonList').innerHTML = html;
-    document.getElementById('countLabel').textContent = offset + ' Pokémon';
+    renderSearchStatus();
+    document.getElementById('countLabel').textContent = (searchQuery ? visiblePokemon.length + ' of ' : '') + offset + ' Pokémon';
 }
 
 function showLoadError(message) {
@@ -59,6 +90,22 @@ async function loadPokemon() {
     setLoading(false);
 }
 
+let searchQuery = '';
+
+function readSearchInput() {
+    return document.getElementById('searchInput').value.trim().toLowerCase();
+}
+
+function updateSearchInput() {
+    const value = readSearchInput();
+    document.getElementById('searchButton').disabled = value.length < 3;
+    searchQuery = value.length >= 3 ? value : '';
+    renderPokemon();
+}
+
+function searchPokemon() {
+    updateSearchInput();
+}
 
 function usePlaceholder(image) {
     image.onerror = null;

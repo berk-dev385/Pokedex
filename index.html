@@ -41,7 +41,7 @@
     </header>
     <main class="content" data-id="content">
       <div
-        class="section-heading d-flex flex wrap align-items-center justify-content-between"
+        class="section-heading d-flex flex-wrap align-items-center justify-content-between"
       >
         <h2>Pokémon collection</h2>
         <p id="countLabel">0 Pokémon</p>
@@ -51,12 +51,12 @@
         Loading Pokémon…
       </p>
       <p id="errorStatus" role="alert" hidden></p>
-      <div id="searchStatus" role="alert" aria-live="polite"></div>
+      <div id="searchStatus" role="status" aria-live="polite"></div>
 
       <ul
         id="pokemonList"
         class="pokemon-list d-flex flex-wrap gap-3 list-unstyled"
-        aria-label="Pókemon collection"
+        aria-label="Pokémon collection"
       ></ul>
       <div class="load-area d-flex justify-content-center">
         <button

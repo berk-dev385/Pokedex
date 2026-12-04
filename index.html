@@ -60,7 +60,34 @@
         id="pokemonList"
         class="pokemon-list d-flex flex-wrap gap-3 list-unstyled"
         aria-label="Pokémon collection"
-      ></ul>
+      >
+        <li>
+          <button
+            class="card pokemon-card type-grass"
+            data-id="card"
+            type="button"
+            aria-label="Open sample"
+          >
+            <span class="card-heading d-flex flex-wrap justify-content-between">
+              <span class="pokemon-name">sample</span>
+              <span class="pokemon-number">#1</span>
+            </span>
+
+            <span class="image-slot d-flex justify-content-center">
+              <img
+                data-id="card-image"
+                src="assets/images/placeholder.svg"
+                alt="Sample"
+              />
+            </span>
+
+            <span class="type-list d-flex flex-wrap">
+              <span class="type-badge type-grass">Grass</span>
+              <span class="type-badge type-poison">Poison</span>
+            </span>
+          </button>
+        </li>
+      </ul>
       <div class="load-area d-flex justify-content-center">
         <button
           id="loadMoreButton"

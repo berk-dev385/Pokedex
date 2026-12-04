@@ -1,0 +1,198 @@
+.pokemon-card {
+  width: 100%;
+  /* Bootstrap .card supplies flex-column layout. */
+  min-width: 0;
+  gap: 12px;
+  text-align: left;
+  padding: 16px;
+  border-radius: var(--radius);
+  background-image:
+    linear-gradient(
+      115deg,
+      #ffffff10,
+      transparent 30%,
+      #ffffff12 48%,
+      transparent 62%
+    ),
+    linear-gradient(
+      145deg,
+      #07080b 0%,
+      #565760 22%,
+      #202127 39%,
+      #292a31 52%,
+      #9d9894 66%,
+      #202127 79%,
+      #0c0d10 100%
+    );
+  border: 1px solid var(--edge);
+  border-left: 4px solid var(--type-color);
+  color: #f4d99e;
+  box-shadow:
+    inset 0 1px 2px #e7c780,
+    inset 0 -2px 3px #07080b,
+    0 4px 0 #07080b,
+    0 6px 0 #565760,
+    0 10px 16px #0008;
+}
+
+.pokemon-card .card-heading {
+  gap: 8px;
+}
+
+.pokemon-name {
+  font-weight: bold;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.pokemon-number {
+  color: #f4d99e;
+  font-size: 0.85rem;
+}
+
+.image-slot {
+  width: 100%;
+  background: #17151bbd;
+  border: 1px solid #ffffff44;
+  border-radius: 9px;
+}
+
+.image-slot img {
+  width: 100%;
+  height: 145px;
+  object-fit: contain;
+}
+
+.type-list {
+  gap: 6px;
+}
+
+.type-badge {
+  background: var(--type-color);
+  color: #161419;
+  border: 1px solid #e7c780;
+  border-radius: 6px;
+  padding: 3px 8px;
+  font-size: 0.85rem;
+}
+
+.type-normal {
+  --type-color: #d0c8b7;
+}
+
+.type-fire {
+  --type-color: #efad9a;
+}
+
+.type-water {
+  --type-color: #9cbedf;
+}
+
+.type-electric {
+  --type-color: #e7d394;
+}
+
+.type-grass {
+  --type-color: #a5c9b0;
+}
+
+.type-ice {
+  --type-color: #a7d6db;
+}
+
+.type-fighting {
+  --type-color: #d4a39b;
+}
+
+.type-poison {
+  --type-color: #c5a9d8;
+}
+
+.type-ground {
+  --type-color: #d8bd9e;
+}
+
+.type-flying {
+  --type-color: #bac5e6;
+}
+
+.type-psychic {
+  --type-color: #e1acc8;
+}
+
+.type-bug {
+  --type-color: #c8d59f;
+}
+
+.type-rock {
+  --type-color: #c9bca1;
+}
+
+.type-ghost {
+  --type-color: #b6b0d1;
+}
+
+.type-dragon {
+  --type-color: #a9a9dc;
+}
+
+.type-dark {
+  --type-color: #a9a1ae;
+}
+
+.type-steel {
+  --type-color: #b6c8ce;
+}
+
+.type-fairy {
+  --type-color: #e9bcd4;
+}
+
+.type-stellar {
+  --type-color: #aed6d2;
+}
+
+.type-unknown {
+  --type-color: #b9b9b9;
+}
+
+.pokemon-card {
+  transition:
+    transform 160ms,
+    border-color 160ms;
+}
+
+.pokemon-card:not(:disabled):hover {
+  transform: translateY(-3px);
+  border-color: #f4d99e;
+  filter: brightness(1.1);
+}
+
+.pokemon-card:not(:disabled):active {
+  transform: translateY(2px);
+}
+
+.pokemon-card .card-heading {
+  width: 100%;
+  align-items: center;
+}
+
+.pokemon-card {
+  height: 100%;
+}
+
+.pokemon-card .image-slot {
+  margin-top: auto;
+}
+
+.image-slot {
+  background: radial-gradient(ellipse, #ffffff16, #100f1666);
+}
+
+.image-slot img {
+  filter: drop-shadow(0 8px 6px #0006);
+}
+
+.type-badge {
+  text-transform: capitalize;
+}

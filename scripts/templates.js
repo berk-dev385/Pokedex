@@ -1,0 +1,53 @@
+function hasPrefix(text, prefix) {
+    if (typeof text !== 'string' || text.length < prefix.length) return false;
+    for (let i = 0; i < prefix.length; i++) {
+        if (text[i] !== prefix[i]) return false;
+    }
+    return true;
+}
+
+function escapeHtml(value) {
+    let result = '';
+    const text = '' + value;
+    const entities = { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' };
+    for (let i = 0; i < text.length; i++) {
+        result += entities[text[i]] || text[i];
+    }
+    return result;
+}
+
+function getTypeClass(type) {
+    const types = ['normal', 'fire', 'water', 'electric', 'grass', 'ice', 'fighting', 'poison', 'ground', 'flying', 'psychic', 'bug', 'rock', 'ghost', 'dragon', 'dark', 'steel', 'fairy', 'stellar'];
+    for (let i = 0; i < types.length; i++) {
+        if (types[i] === type) return 'type-' + type;
+    }
+    return 'type-unknown';
+}
+
+function getTypeBadges(pokemon) {
+    let html = '';
+    for (let i = 0; i < pokemon.types.length; i++) {
+        html += `<span class="type-badge ${getTypeClass(pokemon.types[i].type.name)}">${escapeHtml(pokemon.types[i].type.name)}</span>`;
+    }
+    return html;
+}
+
+function getImageUrl(pokemon) {
+    const artwork = pokemon.sprites.other['official-artwork'];
+    const url = artwork && artwork.front_default ? artwork.front_default : pokemon.sprites.front_default;
+    const prefix = 'https://raw.githubusercontent.com/PokeAPI/sprites/';
+    if (hasPrefix(url, prefix)) {
+        return escapeHtml(url);
+    }
+    return 'assets/images/placeholder.svg';
+}
+
+function cardTemplate(pokemon, index) {
+    const name = escapeHtml(pokemon.name);
+    const type = getTypeClass(pokemon.types[0].type.name);
+    return `<li><button class="card pokemon-card ${type}" data-id="card" type="button" aria-label="Open ${name}">
+    <span class="card-heading d-flex flex-wrap justify-content-between"><span class="pokemon-name">${name}</span><span class="pokemon-number">#${escapeHtml(pokemon.id)}</span></span>
+    <span class="image-slot d-flex justify-content-center"><img loading="lazy" data-id="card-image" src="${getImageUrl(pokemon)}" onerror="usePlaceholder(this)" alt="${name}"></span>
+    <span class="type-list d-flex flex-wrap">${getTypeBadges(pokemon)}</span>
+  </button></li>`;
+}

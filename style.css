@@ -214,3 +214,7 @@ button:not(:disabled):hover {
     font-size: 1.35rem;
   }
 }
+
+body.dialog-open {
+    overflow: hidden;
+}

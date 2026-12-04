@@ -45,7 +45,7 @@ function getImageUrl(pokemon) {
 function cardTemplate(pokemon, index) {
     const name = escapeHtml(pokemon.name);
     const type = getTypeClass(pokemon.types[0].type.name);
-    return `<li><button class="card pokemon-card ${type}" data-id="card" type="button" aria-label="Open ${name}">
+    return `<li><button class="card pokemon-card ${type}" data-id="card" type="button" aria-label="Open ${name}" onclick="openPokemon(${index})">
     <span class="card-heading d-flex flex-wrap justify-content-between"><span class="pokemon-name">${name}</span><span class="pokemon-number">#${escapeHtml(pokemon.id)}</span></span>
     <span class="image-slot d-flex justify-content-center"><img loading="lazy" data-id="card-image" src="${getImageUrl(pokemon)}" onerror="usePlaceholder(this)" alt="${name}"></span>
     <span class="type-list d-flex flex-wrap">${getTypeBadges(pokemon)}</span>
@@ -54,4 +54,27 @@ function cardTemplate(pokemon, index) {
 
 function notFoundTemplate() {
     return '<p data-id="not-found">No match found.</p>';
+}
+
+function statsTemplate(pokemon) {
+    let html = '';
+    for (let i = 0; i < pokemon.stats.length; i++) {
+        const stat = pokemon.stats[i];
+        html += `<div class="stat-row"><dt>${escapeHtml(stat.stat.name)}</dt><dd>${escapeHtml(stat.base_stat)}</dd></div>`;
+    }
+    return `<dl class="stats-list">${html}</dl>`;
+}
+
+function dialogTemplate(pokemon) {
+    const name = escapeHtml(pokemon.name);
+    const type = getTypeClass(pokemon.types[0].type.name);
+    return `<div class="dialog-panel ${type}">
+        ${collectorSurfaceTemplate()}
+        <div class="dialog-heading"><div><p class="collector-edition">BPG · COLLECTOR / #${escapeHtml(pokemon.id)}</p><h2 class="pokemon-name">${name}</h2></div><button data-id="close-dialog-button" aria-label="Close details" type="button" onclick="closePokemon()">×</button></div>
+        <div class="detail-body" tabindex="0">
+            <div class="image-slot d-flex justify-content-center"><img data-id="dialog-image" src="${getImageUrl(pokemon)}" onerror="usePlaceholder(this)" alt="${name}"></div>
+            <div class="type-list d-flex flex-wrap">${getTypeBadges(pokemon)}</div>
+            <h3>Base stats</h3>${statsTemplate(pokemon)}
+        </div>
+    </div>`;
 }

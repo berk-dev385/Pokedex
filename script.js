@@ -9,6 +9,15 @@ function getPageUrl(size) {
     return apiBase + 'pokemon/?limit=' + size + '&offset=' + offset;
 }
 
+let isLoading = false;
+
+function setLoading(value) {
+    isLoading = value;
+    document.getElementById('loadingStatus').hidden = !value;
+    document.getElementById('loadMoreButton').disabled = value || !hasMore;
+    document.getElementById('pokemonList').setAttribute('aria-busy', '' + value);
+}
+
 function renderPokemon() {
     visiblePokemon = loadedPokemon;
     let html = '';
@@ -36,16 +45,20 @@ function applyPokemonPage(page) {
 }
 
 async function loadPokemon() {
-    if (!hasMore) return;
+    if (isLoading || !hasMore) return;
+    setLoading(true);
+    showLoadError('');
     try {
         const page = await fetchPokemonPage(getPageUrl(limit));
-        if (!page) return showLoadError('Could not load Pokémon. Please try again.');
-        applyPokemonPage(page);
-        renderPokemon();
+        if (page) applyPokemonPage(page);
+        else showLoadError('Could not load Pokémon. Please try again.');
     } catch (error) {
         showLoadError('Could not load Pokémon. Please try again.');
     }
+    renderPokemon();
+    setLoading(false);
 }
+
 
 function usePlaceholder(image) {
     image.onerror = null;

@@ -1,87 +1,71 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>BPG | Pokédex</title>
-    <link rel="icon" href="assets/icons/logo.webp" type="image/webp" />
-    <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
-    <link rel="stylesheet" href="style.css" />
-    <link rel="stylesheet" href="styles/components.css" />
-  </head>
-  <body>
-    <header class="site-header">
-      <div class="header-inner d-flex flex-wrap justify-content-between">
-        <div class="brand d-flex flex-wrap align-items-center gap-2">
-          <img src="assets/icons/logo.webp" alt="" width="48" height="48" />
-          <div>
-            <p class="eyebrow">FUTURE IS NOW</p>
-            <h1>BPG|Pokédex</h1>
-          </div>
-        </div>
 
-        <div class="search-bar">
-          <label for="searchInput">Search Pokémon</label>
-          <div class="search-controls d-flex align-items-center">
-            <input
-              id="searchInput"
-              data-id="search-input"
-              type="search"
-              placeholder="At least 3 letters"
-            />
-            <button
-              id="searchButton"
-              data-id="search-button"
-              type="button"
-              aria-label="Search Pokémon"
-              disabled
-            >
-              Search
-            </button>
-          </div>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BPG | Pokédex</title>
+  <link rel="icon" href="assets/icons/logo.webp" type="image/webp" />
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="styles/components.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="header-inner d-flex flex-wrap justify-content-between">
+      <div class="brand d-flex flex-wrap align-items-center gap-2">
+        <img src="assets/icons/logo.webp" alt="" width="48" height="48" />
+        <div>
+          <p class="eyebrow">FUTURE IS NOW</p>
+          <h1>BPG|Pokédex</h1>
         </div>
       </div>
-    </header>
-    <main class="content" data-id="content">
-      <div
-        class="section-heading d-flex flex-wrap align-items-center justify-content-between"
-      >
-        <h2>Pokémon collection</h2>
-        <p id="countLabel">0 Pokémon</p>
-      </div>
 
-      <p id="loadingStatus" role="status" aria-live="polite" hidden>
-        Loading Pokémon…
-      </p>
-      <p id="errorStatus" role="alert" hidden></p>
-      <div id="searchStatus" role="status" aria-live="polite"></div>
-
-      <ul
-        id="pokemonList"
-        class="pokemon-list d-flex flex-wrap gap-3 list-unstyled"
-        aria-label="Pokémon collection">
-      </ul>
-      <div class="load-area d-flex justify-content-center">
-        <button
-          id="loadMoreButton"
-          data-id="load-more-button"
-          type="button"
-          aria-label="Load more Pokémon"
-          disabled
-        >
-          Load more
-        </button>
+      <div class="search-bar">
+        <label for="searchInput">Search Pokémon</label>
+        <div class="search-controls d-flex align-items-center">
+          <input id="searchInput" data-id="search-input" type="search" placeholder="At least 3 letters" />
+          <button id="searchButton" data-id="search-button" type="button" aria-label="Search Pokémon" disabled>
+            Search
+          </button>
+        </div>
       </div>
-    </main>
-    <dialog id="pokemonDialog" data-id="dialog" aria-label="Pokémon details">
-      <div
-        id="dialogContent"
-        data-id="overlay-pokemon-name"
-        class="dialog-content"
-      ></div>
-    </dialog>
-    <script src="scripts/api.js"></script>
-    <script src="scripts/templates.js"></script>
-    <script src="script.js"></script>
-  </body>
+    </div>
+  </header>
+  <main class="content" data-id="content">
+    <div class="section-heading d-flex flex-wrap align-items-center justify-content-between">
+      <h2>Pokémon collection</h2>
+      <p id="countLabel">0 Pokémon</p>
+    </div>
+
+    <div id="loadingStatus" data-id="loading-spinner" role="status" aria-live="polite" hidden>
+      <span class="pokeball" aria-hidden="true">
+        <span class="pokeball-top"></span>
+        <span class="pokeball-bottom"></span>
+        <span class="pokeball-seam"></span>
+        <span class="pokeball-core"></span>
+      </span>
+      <span class="loading-label" id="progress">Loading Pokémon…</span>
+    </div>
+    <p id="errorStatus" role="alert" hidden></p>
+    <div id="searchStatus" role="status" aria-live="polite"></div>
+
+    <ul id="pokemonList" class="pokemon-list d-flex flex-wrap gap-3 list-unstyled" aria-label="Pokémon collection">
+    </ul>
+    <div class="load-area d-flex justify-content-center">
+      <button id="loadMoreButton" data-id="load-more-button" type="button" aria-label="Load more Pokémon"
+        onclick="loadPokemon()" disabled>
+        Load more
+      </button>
+    </div>
+  </main>
+  <dialog id="pokemonDialog" data-id="dialog" aria-label="Pokémon details">
+    <div id="dialogContent" data-id="overlay-pokemon-name" class="dialog-content"></div>
+  </dialog>
+  <script src="scripts/api.js"></script>
+  <script src="scripts/templates.js"></script>
+  <script src="script.js"></script>
+</body>
+
 </html>

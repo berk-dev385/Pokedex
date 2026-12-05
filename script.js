@@ -129,6 +129,36 @@ function openPokemon(index) {
     document.getElementById('pokemonDialog').showModal();
 }
 
+function setDetailLoading(value) {
+    isDetailLoading = value;
+    const previous = document.getElementById('previousPokemon');
+    const next = document.getElementById('nextPokemon');
+    previous.disabled = value || selectedIndex <= 0;
+    next.disabled = value || selectedIndex >= visiblePokemon.length - 1;
+    syncCardButtons();
+    document.getElementById('detailWait').hidden = !value;
+}
+
+function showEvolution(html) {
+    if (document.getElementById('pokemonDialog').open) {
+        document.getElementById('evolutionStatus').innerHTML = html;
+    }
+}
+
+async function loadEvolution(pokemon) {
+    setDetailLoading(true);
+    const failure = evolutionErrorTemplate();
+    try {
+        const evolution = await fetchEvolution(pokemon);
+        if (evolution && evolution.chain) showEvolution(evolutionEdges(evolution.chain));
+        else showEvolution(failure);
+    } catch (error) {
+        showEvolution(failure);
+    } finally {
+        setDetailLoading(false);
+    }
+}
+
 function renderDialog() {
     const pokemon = visiblePokemon[selectedIndex];
     const content = document.getElementById('dialogContent');
@@ -138,6 +168,7 @@ function renderDialog() {
 
     content.innerHTML = dialogTemplate(pokemon);
     content.querySelector('.dialog-panel').style.transform = transform;
+    return loadEvolution(pokemon);
 }
 
 function closePokemon() {
@@ -170,17 +201,25 @@ function focusNavigation(direction) {
     }
 }
 
-function movePokemon(direction) {
+async function movePokemon(direction) {
     const nextIndex = selectedIndex + direction;
     if (isDetailLoading || nextIndex < 0 || nextIndex >= visiblePokemon.length) return;
     selectedIndex = nextIndex;
-    renderDialog();
-    focusNavigation(direction);
+    await renderDialog();
+    if (document.getElementById('pokemonDialog').open) focusNavigation(direction);
 }
-
 function usePlaceholder(image) {
     image.onerror = null;
     image.src = 'assets/images/placeholder.svg';
+}
+
+function flipCollector() {
+    const front = document.getElementById('collectorFront');
+    const back = document.getElementById('collectorBack');
+    const showBack = back.hidden;
+    front.hidden = showBack;
+    back.hidden = !showBack;
+    document.getElementById('collectorFlip').setAttribute('aria-pressed', '' + showBack);
 }
 
 loadPokemon();

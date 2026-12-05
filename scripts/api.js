@@ -34,6 +34,12 @@ async function getCachedJson(url) {
     return data;
 }
 
+async function fetchEvolution(pokemon) {
+    const species = await getCachedJson(pokemon.species.url);
+    if (!species || !species.evolution_chain) return null;
+    return await getCachedJson(species.evolution_chain.url);
+}
+
 async function getPokemon(url) {
     const item = await getCachedJson(url);
     if (!isPokemonData(item)) {

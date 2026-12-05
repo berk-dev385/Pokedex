@@ -76,7 +76,6 @@ function collectorFrontTemplate(pokemon) {
 
 function collectorBackTemplate() {
     return `<section id="collectorBack" hidden>
-        <div class="collector-engraving" aria-hidden="true"><span></span></div>
         <h3>Evolution family</h3>
         <div id="evolutionStatus" role="status" aria-live="polite">Loading evolution…</div>
     </section>`;
@@ -87,7 +86,7 @@ function dialogTemplate(pokemon) {
     const type = getTypeClass(pokemon.types[0].type.name);
     return `<div class="dialog-panel ${type}">
         ${collectorSurfaceTemplate()}
-        <div class="dialog-heading"><div><p class="collector-edition">BPG · COLLECTOR / #${escapeHtml(pokemon.id)}</p><h2 class="pokemon-name">${name}</h2></div><button data-id="close-dialog-button" aria-label="Close details" type="button" onclick="closePokemon()">×</button></div>
+        <div class="dialog-heading"><div><p class="collector-edition">BPG · COLLECTOR / #${escapeHtml(pokemon.id)}</p><h2 id="pokemonDialogTitle" class="pokemon-name">${name}</h2></div><button data-id="close-dialog-button" aria-label="Close details" type="button" onclick="closePokemon()">×</button></div>
         <div class="detail-body" tabindex="0">
             <button class="collector-flip" id="collectorFlip" type="button" aria-pressed="false" onclick="flipCollector()">Flip card</button>
             ${collectorFrontTemplate(pokemon)}
@@ -121,4 +120,30 @@ function evolutionEdges(chain) {
 
 function evolutionErrorTemplate() {
     return '<p>Evolution data unavailable. Reopen to retry.</p>';
+}
+
+function evolutionNodeTemplate(record, pokemon, children) {
+    const name = escapeHtml(record.node.species.name.toUpperCase());
+    const current = record.node.species.url === pokemon.species.url ? ' aria-current="true"' : '';
+    return `<li class="evolution-node">
+        <div class="evolution-entry"${current}>
+            <span class="evolution-dot" aria-hidden="true"></span>
+            <img src="${record.artwork}" onerror="usePlaceholder(this)" alt="">
+            <span class="evolution-name">${name}</span>
+        </div>${children ? `<ul class="evolution-children">${children}</ul>` : ''}
+    </li>`;
+}
+
+function evolutionGraphTemplate(nodes, pokemon) {
+    const branches = [];
+    let linear = true;
+    for (let i = nodes.length - 1; i >= 0; i--) {
+        const record = nodes[i];
+        if (record.node.evolves_to.length > 1) linear = false;
+        const html = evolutionNodeTemplate(record, pokemon, branches[i] || '');
+        const parent = record.parentIndex;
+        if (parent < 0) return `<ul class="evolution-graph ${linear ? 'is-linear' : 'is-branched'}">${html}</ul>`;
+        branches[parent] = html + (branches[parent] || '');
+    }
+    return '';
 }

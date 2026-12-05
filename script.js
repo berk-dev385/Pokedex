@@ -147,13 +147,14 @@ function showEvolution(html) {
 
 async function loadEvolution(pokemon) {
     setDetailLoading(true);
-    const failure = evolutionErrorTemplate();
     try {
         const evolution = await fetchEvolution(pokemon);
-        if (evolution && evolution.chain) showEvolution(evolutionEdges(evolution.chain));
-        else showEvolution(failure);
+        if (!evolution || !evolution.chain) return showEvolution(evolutionErrorTemplate());
+        const nodes = await getEvolutionNodes(evolution.chain);
+        const html = evolutionGraphTemplate(nodes, pokemon);
+        showEvolution(html + (nodes.length === 1 ? '<p>No further evolution.</p>' : ''));
     } catch (error) {
-        showEvolution(failure);
+        showEvolution(evolutionErrorTemplate());
     } finally {
         setDetailLoading(false);
     }

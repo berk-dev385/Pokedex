@@ -131,7 +131,13 @@ function openPokemon(index) {
 
 function renderDialog() {
     const pokemon = visiblePokemon[selectedIndex];
-    document.getElementById('dialogContent').innerHTML = dialogTemplate(pokemon);
+    const content = document.getElementById('dialogContent');
+    const oldPanel = content.querySelector('.dialog-panel');
+    const transform = oldPanel && document.getElementById('pokemonDialog').open
+        ? oldPanel.style.transform : '';
+
+    content.innerHTML = dialogTemplate(pokemon);
+    content.querySelector('.dialog-panel').style.transform = transform;
 }
 
 function closePokemon() {
@@ -140,13 +146,36 @@ function closePokemon() {
 
 function resetDialog() {
     document.body.classList.remove('dialog-open');
+    const returnIndex = openedIndex;
     selectedIndex = -1;
+    renderPokemon();
+    const cards = document.querySelectorAll('[data-id="card"]');
+    if (cards[returnIndex] && !cards[returnIndex].disabled) cards[returnIndex].focus();
+    else document.getElementById('searchInput').focus();
 }
 
 function handleDialogClick(event) {
     if (event.target === document.getElementById('pokemonDialog')) {
         closePokemon();
     }
+}
+
+function focusNavigation(direction) {
+    const id = direction < 0 ? 'prev-button' : 'next-button';
+    const button = document.querySelector('[data-id="' + id + '"]');
+    if (button && !button.disabled) {
+        button.focus();
+    } else {
+        document.querySelector('[data-id="close-dialog-button"]').focus();
+    }
+}
+
+function movePokemon(direction) {
+    const nextIndex = selectedIndex + direction;
+    if (isDetailLoading || nextIndex < 0 || nextIndex >= visiblePokemon.length) return;
+    selectedIndex = nextIndex;
+    renderDialog();
+    focusNavigation(direction);
 }
 
 function usePlaceholder(image) {

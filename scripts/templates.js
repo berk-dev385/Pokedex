@@ -75,6 +75,15 @@ function dialogTemplate(pokemon) {
             <div class="image-slot d-flex justify-content-center"><img data-id="dialog-image" src="${getImageUrl(pokemon)}" onerror="usePlaceholder(this)" alt="${name}"></div>
             <div class="type-list d-flex flex-wrap">${getTypeBadges(pokemon)}</div>
             <h3>Base stats</h3>${statsTemplate(pokemon)}
-        </div>
+                </div>${navigationTemplate()}
+    </div>`;
+}
+
+function navigationTemplate() {
+    const prevDisabled = selectedIndex <= 0 ? 'disabled' : '';
+    const nextDisabled = selectedIndex >= visiblePokemon.length - 1 ? 'disabled' : '';
+    return `<div class="dialog-navigation d-flex flex-wrap justify-content-between">
+        <button id="previousPokemon" data-id="prev-button" type="button" aria-label="Previous Pokémon" onclick="movePokemon(-1)" ${prevDisabled}>‹ Previous</button>
+        <button id="nextPokemon" data-id="next-button" type="button" aria-label="Next Pokémon" onclick="movePokemon(1)" ${nextDisabled}>Next ›</button>
     </div>`;
 }

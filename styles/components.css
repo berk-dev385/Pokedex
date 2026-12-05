@@ -333,7 +333,7 @@
     position: relative;
     isolation: isolate;
     display: grid;
-    grid-template-rows: 58px minmax(0, 1fr);
+    grid-template-rows: 58px minmax(0, 1fr) 48px;
     gap: 12px;
     height: 100%;
     padding: 20px;
@@ -459,3 +459,37 @@
     }
 }
 
+.dialog-navigation {
+    position: relative;
+    z-index: 1;
+    gap: 8px;
+    align-items: stretch;
+}
+
+.dialog-navigation button {
+    flex: 1;
+    min-width: 0;
+    border: 1px solid #e7c780;
+    border-radius: 8px;
+    background: linear-gradient(145deg, #34343e, #07080b);
+    color: #f4d99e;
+    font-weight: bold;
+}
+
+.dialog-navigation button:hover:not(:disabled) {
+    background: #565760;
+}
+
+.dialog-navigation button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.detail-body {
+    overscroll-behavior: contain;
+}
+
+.dialog-heading .pokemon-name {
+    max-height: 38px;
+    overflow-y: auto;
+}

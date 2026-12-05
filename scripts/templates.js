@@ -65,6 +65,23 @@ function statsTemplate(pokemon) {
     return `<dl class="stats-list">${html}</dl>`;
 }
 
+function collectorFrontTemplate(pokemon) {
+    const name = escapeHtml(pokemon.name);
+    return `<section id="collectorFront">
+        <div class="image-slot d-flex justify-content-center"><img data-id="dialog-image" src="${getImageUrl(pokemon)}" onerror="usePlaceholder(this)" alt="${name}"></div>
+        <div class="type-list d-flex flex-wrap">${getTypeBadges(pokemon)}</div>
+        <h3>Base stats</h3>${statsTemplate(pokemon)}
+    </section>`;
+}
+
+function collectorBackTemplate() {
+    return `<section id="collectorBack" hidden>
+        <div class="collector-engraving" aria-hidden="true"><span></span></div>
+        <h3>Evolution family</h3>
+        <div id="evolutionStatus" role="status" aria-live="polite">Loading evolution…</div>
+    </section>`;
+}
+
 function dialogTemplate(pokemon) {
     const name = escapeHtml(pokemon.name);
     const type = getTypeClass(pokemon.types[0].type.name);
@@ -72,10 +89,10 @@ function dialogTemplate(pokemon) {
         ${collectorSurfaceTemplate()}
         <div class="dialog-heading"><div><p class="collector-edition">BPG · COLLECTOR / #${escapeHtml(pokemon.id)}</p><h2 class="pokemon-name">${name}</h2></div><button data-id="close-dialog-button" aria-label="Close details" type="button" onclick="closePokemon()">×</button></div>
         <div class="detail-body" tabindex="0">
-            <div class="image-slot d-flex justify-content-center"><img data-id="dialog-image" src="${getImageUrl(pokemon)}" onerror="usePlaceholder(this)" alt="${name}"></div>
-            <div class="type-list d-flex flex-wrap">${getTypeBadges(pokemon)}</div>
-            <h3>Base stats</h3>${statsTemplate(pokemon)}
-                </div>${navigationTemplate()}
+            <button class="collector-flip" id="collectorFlip" type="button" aria-pressed="false" onclick="flipCollector()">Flip card</button>
+            ${collectorFrontTemplate(pokemon)}
+            ${collectorBackTemplate()}
+        </div>${navigationTemplate()}
     </div>`;
 }
 
@@ -86,4 +103,22 @@ function navigationTemplate() {
         <button id="previousPokemon" data-id="prev-button" type="button" aria-label="Previous Pokémon" onclick="movePokemon(-1)" ${prevDisabled}>‹ Previous</button>
         <button id="nextPokemon" data-id="next-button" type="button" aria-label="Next Pokémon" onclick="movePokemon(1)" ${nextDisabled}>Next ›</button>
     </div>`;
+}
+
+function evolutionEdges(chain) {
+    const nodes = [chain];
+    let html = '';
+    for (let i = 0; i < nodes.length; i++) {
+        const parent = nodes[i];
+        for (let j = 0; j < parent.evolves_to.length; j++) {
+            const child = parent.evolves_to[j];
+            nodes.push(child);
+            html += `<li>${escapeHtml(parent.species.name)} → ${escapeHtml(child.species.name)}</li>`;
+        }
+    }
+    return html ? `<ul>${html}</ul>` : '<p>No further evolution.</p>';
+}
+
+function evolutionErrorTemplate() {
+    return '<p>Evolution data unavailable. Reopen to retry.</p>';
 }

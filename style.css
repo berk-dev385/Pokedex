@@ -129,6 +129,7 @@ h2 {
 
 button {
   color: var(--text);
+  font-weight: bolder;
   background:
     linear-gradient(
       115deg,
@@ -217,4 +218,16 @@ button:not(:disabled):hover {
 
 body.dialog-open {
     overflow: hidden;
+}
+
+#evolutionStatus {
+    background: #17151bbd;
+    border-radius: 8px;
+    padding: 8px;
+    overflow-wrap: anywhere;
+}
+
+#evolutionStatus ul {
+    padding-left: 20px;
+    margin: 0;
 }

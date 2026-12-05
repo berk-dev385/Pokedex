@@ -137,6 +137,10 @@ function setDetailLoading(value) {
     next.disabled = value || selectedIndex >= visiblePokemon.length - 1;
     syncCardButtons();
     document.getElementById('detailWait').hidden = !value;
+    if (!value && selectedIndex === -1 && openedIndex >= 0) {
+        if (document.activeElement === document.querySelector('.collection-scroll')) restoreCardFocus();
+        openedIndex = -1;
+    }
 }
 
 function showEvolution(html) {
@@ -178,11 +182,19 @@ function closePokemon() {
 
 function resetDialog() {
     document.body.classList.remove('dialog-open');
-    const returnIndex = openedIndex;
     selectedIndex = -1;
     renderPokemon();
+    if (isDetailLoading) {
+        document.querySelector('.collection-scroll').focus();
+    } else {
+        restoreCardFocus();
+        openedIndex = -1;
+    }
+}
+
+function restoreCardFocus() {
     const cards = document.querySelectorAll('[data-id="card"]');
-    if (cards[returnIndex] && !cards[returnIndex].disabled) cards[returnIndex].focus();
+    if (cards[openedIndex] && !cards[openedIndex].disabled) cards[openedIndex].focus();
     else document.getElementById('searchInput').focus();
 }
 
@@ -223,4 +235,10 @@ function flipCollector() {
     document.getElementById('collectorFlip').setAttribute('aria-pressed', '' + showBack);
 }
 
-loadPokemon();
+function init() {
+    document.querySelector('.site-header').innerHTML = headerTemplate();
+    document.querySelector('[data-id="content"]').innerHTML = collectionTemplate();
+    loadPokemon();
+}
+
+init();

@@ -104,20 +104,6 @@ function navigationTemplate() {
     </div>`;
 }
 
-function evolutionEdges(chain) {
-    const nodes = [chain];
-    let html = '';
-    for (let i = 0; i < nodes.length; i++) {
-        const parent = nodes[i];
-        for (let j = 0; j < parent.evolves_to.length; j++) {
-            const child = parent.evolves_to[j];
-            nodes.push(child);
-            html += `<li>${escapeHtml(parent.species.name)} → ${escapeHtml(child.species.name)}</li>`;
-        }
-    }
-    return html ? `<ul>${html}</ul>` : '<p>No further evolution.</p>';
-}
-
 function evolutionErrorTemplate() {
     return '<p>Evolution data unavailable. Reopen to retry.</p>';
 }
@@ -146,4 +132,65 @@ function evolutionGraphTemplate(nodes, pokemon) {
         branches[parent] = html + (branches[parent] || '');
     }
     return '';
+}
+
+function brandTemplate() {
+    return `<div class="brand d-flex flex-wrap align-items-center gap-2">
+        <img src="assets/icons/logo.webp" alt="" width="48" height="48" />
+        <div>
+            <p class="eyebrow">EXCLUSIVE EDITION</p>
+            <h1>BPG|Pokédex</h1>
+        </div>
+    </div>`;
+}
+
+function searchBarTemplate() {
+    return `<div class="search-bar">
+        <label for="searchInput">Search Pokémon</label>
+        <div class="search-controls d-flex align-items-center">
+            <input id="searchInput" data-id="search-input" type="search"
+                placeholder="At least 3 letters" oninput="updateSearchInput()" />
+            <button id="searchButton" data-id="search-button" type="button"
+                aria-label="Search Pokémon" onclick="searchPokemon()" disabled>Search</button>
+        </div>
+    </div>`;
+}
+
+function headerTemplate() {
+    return `<div class="header-inner d-flex flex-wrap justify-content-between">
+        ${brandTemplate()}
+        ${searchBarTemplate()}
+    </div>`;
+}
+
+function loadingTemplate() {
+    return `<div id="loadingStatus" data-id="loading-spinner" role="status" aria-live="polite" hidden>
+        <span class="pokeball" aria-hidden="true">
+            <span class="pokeball-top"></span>
+            <span class="pokeball-bottom"></span>
+            <span class="pokeball-seam"></span>
+            <span class="pokeball-core"></span>
+        </span>
+        <span class="loading-label" id="progress">Loading Pokémon…</span>
+    </div>`;
+}
+
+function loadMoreTemplate() {
+    return `<div class="load-area d-flex justify-content-center">
+        <button id="loadMoreButton" data-id="load-more-button" type="button"
+            aria-label="Load more Pokémon" onclick="loadPokemon()" disabled>Load more</button>
+    </div>`;
+}
+
+function collectionTemplate() {
+    return `<div class="section-heading d-flex flex-wrap align-items-center justify-content-between">
+        <h2 id="collectionHeading">Pokémon Obsidian Collection</h2>
+        <p id="countLabel">0 Pokémon</p>
+    </div>
+    ${loadingTemplate()}
+    <p id="errorStatus" role="alert" hidden></p>
+    <p id="detailWait" role="status" hidden>Finishing detail request…</p>
+    <div id="searchStatus" role="status" aria-live="polite"></div>
+    <ul id="pokemonList" class="pokemon-list d-flex flex-wrap gap-3 list-unstyled" aria-label="Pokémon collection"></ul>
+    ${loadMoreTemplate()}`;
 }

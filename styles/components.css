@@ -561,54 +561,48 @@
     text-shadow: 0 0 10px #e7c78099;
 }
 
-.is-linear,
-.is-linear .evolution-node,
-.is-linear .evolution-children {
-    display: flex;
-    justify-content: center;
-}
-
-.is-linear .evolution-entry {
+.evolution-graph,
+.evolution-node,
+.evolution-children {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    width: clamp(62px, 22vw, 112px);
-    gap: 8px;
-    text-align: center;
 }
 
-.is-linear .evolution-entry img {
-    width: 100%;
-    aspect-ratio: 1;
-    object-fit: contain;
-}
-
-.is-linear .evolution-entry::before {
-    content: '';
-    position: absolute;
-    top: 4px;
-    left: -50%;
-    width: 100%;
-    height: 2px;
-    background: #bca475;
-}
-
-.is-linear > .evolution-node > .evolution-entry::before {
-    content: none;
-}
-
-.is-branched .evolution-entry {
+.evolution-entry {
     display: flex;
     align-items: center;
-    gap: 10px;
-    min-height: 64px;
+    gap: 8px;
+    min-height: 100px;
 }
 
-.is-branched .evolution-entry img {
-    width: 60px;
-    height: 60px;
+.evolution-entry img {
+    width: 88px;
+    height: 88px;
     object-fit: contain;
     flex-shrink: 0;
+}
+
+.evolution-entry .evolution-name {
+    min-width: 0;
+    text-align: left;
+}
+
+.is-linear .evolution-children > .evolution-node > .evolution-entry::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 50%;
+    left: 4px;
+    border-left: 2px solid #bca475;
+}
+
+.evolution-node:has(> .evolution-children) > .evolution-entry::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    bottom: 0;
+    left: 4px;
+    border-left: 2px solid #bca475;
 }
 
 #evolutionStatus .is-branched .evolution-children {
@@ -620,33 +614,24 @@
     position: absolute;
     top: 0;
     bottom: 0;
-    left: -17px;
+    left: -18px;
     border-left: 2px solid #bca475;
 }
 
 .is-branched .evolution-children > .evolution-node:last-child::before {
-    height: 32px;
+    height: 50px;
 }
 
 .is-branched .evolution-children > .evolution-node::after {
     content: '';
     position: absolute;
-    top: 24px;
-    left: -17px;
-    width: 22px;
-    height: 9px;
+    top: 40px;
+    left: -18px;
+    width: 23px;
+    height: 11px;
     border-left: 2px solid #bca475;
     border-bottom: 2px solid #bca475;
     border-bottom-left-radius: 8px;
-}
-
-.is-branched .evolution-node:has(> .evolution-children) > .evolution-entry::after {
-    content: '';
-    position: absolute;
-    top: 32px;
-    bottom: 0;
-    left: 5px;
-    border-left: 2px solid #bca475;
 }
 
 .site-header {
@@ -718,4 +703,9 @@ body {
     background: #101114e6;
     padding: 2px 4px;
     border-radius: 4px;
+}
+
+.collection-scroll:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: -2px;
 }

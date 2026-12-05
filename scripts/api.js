@@ -52,3 +52,36 @@ async function getPokemon(url) {
     };
     return responseCache[url];
 }
+
+function getDefaultPokemonUrl(species) {
+    if (!species || !species.varieties) return null;
+    for (let i = 0; i < species.varieties.length; i++) {
+        const variety = species.varieties[i];
+        if (variety.is_default) return variety.pokemon.url;
+    }
+    return null;
+}
+
+async function getEvolutionArtwork(node) {
+    try {
+        const species = await getCachedJson(node.species.url);
+        const url = getDefaultPokemonUrl(species);
+        const pokemon = url ? await getPokemon(url) : null;
+        if (pokemon) return getImageUrl(pokemon);
+    } catch (error) {
+        return 'assets/images/placeholder.svg';
+    }
+    return 'assets/images/placeholder.svg';
+}
+
+async function getEvolutionNodes(chain) {
+    const nodes = [{ node: chain, parentIndex: -1 }];
+    for (let i = 0; i < nodes.length; i++) {
+        const record = nodes[i];
+        record.artwork = await getEvolutionArtwork(record.node);
+        for (let j = 0; j < record.node.evolves_to.length; j++) {
+            nodes.push({ node: record.node.evolves_to[j], parentIndex: i });
+        }
+    }
+    return nodes;
+}

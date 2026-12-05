@@ -74,6 +74,7 @@
   border-radius: 6px;
   padding: 3px 8px;
   font-size: 0.85rem;
+  font-weight: bolder;
 }
 
 .type-normal {
@@ -509,30 +510,212 @@
 }
 
 #collectorBack {
-    padding: 12px;
-    border: 1px solid #e7c780;
+    padding: 8px;
+    border: 1px solid #e7c78066;
     border-radius: 8px;
-    background: #07080b;
+    background: #07080b44;
 }
 
-.collector-engraving {
+#collectorBack #evolutionStatus {
+    background: transparent;
+    padding: 4px;
+}
+
+#evolutionStatus .evolution-graph,
+#evolutionStatus .evolution-children {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.evolution-node,
+.evolution-entry {
     position: relative;
-    width: 112px;
-    height: 112px;
-    margin: 8px auto 20px;
-    border: 3px double #e7c780;
-    border-radius: 50%;
-    background: linear-gradient(160deg, #565760, #07080b 47%, #e7c780 48%, #292a31 53%, #0c0d10);
-    box-shadow: inset 0 2px 8px #000b, 0 4px 6px #000b;
+    min-width: 0;
 }
 
-.collector-engraving span {
-    position: absolute;
-    top: 35%;
-    left: 35%;
-    width: 30%;
-    height: 30%;
-    border: 3px double #e7c780;
+.evolution-name {
+    color: #f4d99e;
+    font-size: clamp(0.8rem, 3vw, 1rem);
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.evolution-dot {
+    position: relative;
+    z-index: 1;
+    flex-shrink: 0;
+    width: 10px;
+    height: 10px;
+    border: 2px solid #e7c780;
     border-radius: 50%;
-    background: radial-gradient(circle at 30% 20%, #9d9894, #202127 60%, #07080b);
+    background: #17181e;
+}
+
+.evolution-entry[aria-current="true"] .evolution-dot {
+    background: #f4d99e;
+    box-shadow: 0 0 0 3px #e7c78055, 0 0 12px #e7c780;
+}
+
+.evolution-entry[aria-current="true"] .evolution-name {
+    text-shadow: 0 0 10px #e7c78099;
+}
+
+.is-linear,
+.is-linear .evolution-node,
+.is-linear .evolution-children {
+    display: flex;
+    justify-content: center;
+}
+
+.is-linear .evolution-entry {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: clamp(62px, 22vw, 112px);
+    gap: 8px;
+    text-align: center;
+}
+
+.is-linear .evolution-entry img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+}
+
+.is-linear .evolution-entry::before {
+    content: '';
+    position: absolute;
+    top: 4px;
+    left: -50%;
+    width: 100%;
+    height: 2px;
+    background: #bca475;
+}
+
+.is-linear > .evolution-node > .evolution-entry::before {
+    content: none;
+}
+
+.is-branched .evolution-entry {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 64px;
+}
+
+.is-branched .evolution-entry img {
+    width: 60px;
+    height: 60px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+#evolutionStatus .is-branched .evolution-children {
+    padding-left: 22px;
+}
+
+.is-branched .evolution-children > .evolution-node::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -17px;
+    border-left: 2px solid #bca475;
+}
+
+.is-branched .evolution-children > .evolution-node:last-child::before {
+    height: 32px;
+}
+
+.is-branched .evolution-children > .evolution-node::after {
+    content: '';
+    position: absolute;
+    top: 24px;
+    left: -17px;
+    width: 22px;
+    height: 9px;
+    border-left: 2px solid #bca475;
+    border-bottom: 2px solid #bca475;
+    border-bottom-left-radius: 8px;
+}
+
+.is-branched .evolution-node:has(> .evolution-children) > .evolution-entry::after {
+    content: '';
+    position: absolute;
+    top: 32px;
+    bottom: 0;
+    left: 5px;
+    border-left: 2px solid #bca475;
+}
+
+.site-header {
+    z-index: 1;
+    box-shadow: 0 6px 20px #0004;
+}
+
+html {
+    scroll-padding-top: 165px;
+}
+
+@media (max-width: 680px), (max-height: 500px) {
+    .header-inner {
+        padding-block: 8px;
+        gap: 6px;
+    }
+
+    .brand img {
+        width: 32px;
+        height: 32px;
+    }
+
+    .eyebrow {
+        display: none;
+    }
+}
+
+.dialog-heading h2 {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.dialog-navigation button {
+    max-width: 100%;
+}
+
+@media (max-width: 360px) {
+    .dialog-panel {
+        padding: 12px;
+    }
+
+    .dialog-navigation button,
+    .search-controls button {
+        padding: 8px 10px;
+    }
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    height: 100dvh;
+    overflow: hidden;
+}
+
+.site-header {
+    flex-shrink: 0;
+}
+
+.collection-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+}
+
+.evolution-name {
+    font-size: clamp(1rem, 3vw, 1.125rem);
+    line-height: 1.25;
+    background: #101114e6;
+    padding: 2px 4px;
+    border-radius: 4px;
 }

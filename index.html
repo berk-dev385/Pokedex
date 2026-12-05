@@ -12,12 +12,12 @@
 </head>
 
 <body>
-  <header class="site-header">
+  <header class="site-header position-sticky top-0">
     <div class="header-inner d-flex flex-wrap justify-content-between">
       <div class="brand d-flex flex-wrap align-items-center gap-2">
         <img src="assets/icons/logo.webp" alt="" width="48" height="48" />
         <div>
-          <p class="eyebrow">FUTURE IS NOW</p>
+          <p class="eyebrow">EXCLUSIVE EDITION</p>
           <h1>BPG|Pokédex</h1>
         </div>
       </div>
@@ -35,35 +35,37 @@
       </div>
     </div>
   </header>
-  <main class="content" data-id="content">
-    <div class="section-heading d-flex flex-wrap align-items-center justify-content-between">
-      <h2>Pokémon collection</h2>
-      <p id="countLabel">0 Pokémon</p>
-    </div>
+  <div class="collection-scroll">
+    <main class="content" data-id="content">
+      <div class="section-heading d-flex flex-wrap align-items-center justify-content-between">
+        <h2>Pokémon Obsidian Collection</h2>
+        <p id="countLabel">0 Pokémon</p>
+      </div>
 
-    <div id="loadingStatus" data-id="loading-spinner" role="status" aria-live="polite" hidden>
-      <span class="pokeball" aria-hidden="true">
-        <span class="pokeball-top"></span>
-        <span class="pokeball-bottom"></span>
-        <span class="pokeball-seam"></span>
-        <span class="pokeball-core"></span>
-      </span>
-      <span class="loading-label" id="progress">Loading Pokémon…</span>
-    </div>
-    <p id="errorStatus" role="alert" hidden></p>
-    <p id="detailWait" role="status" hidden>Finishing detail request…</p>
-    <div id="searchStatus" role="status" aria-live="polite"></div>
+      <div id="loadingStatus" data-id="loading-spinner" role="status" aria-live="polite" hidden>
+        <span class="pokeball" aria-hidden="true">
+          <span class="pokeball-top"></span>
+          <span class="pokeball-bottom"></span>
+          <span class="pokeball-seam"></span>
+          <span class="pokeball-core"></span>
+        </span>
+        <span class="loading-label" id="progress">Loading Pokémon…</span>
+      </div>
+      <p id="errorStatus" role="alert" hidden></p>
+      <p id="detailWait" role="status" hidden>Finishing detail request…</p>
+      <div id="searchStatus" role="status" aria-live="polite"></div>
 
-    <ul id="pokemonList" class="pokemon-list d-flex flex-wrap gap-3 list-unstyled" aria-label="Pokémon collection">
-    </ul>
-    <div class="load-area d-flex justify-content-center">
-      <button id="loadMoreButton" data-id="load-more-button" type="button" aria-label="Load more Pokémon"
-        onclick="loadPokemon()" disabled>
-        Load more
-      </button>
-    </div>
-  </main>
-  <dialog id="pokemonDialog" data-id="dialog" aria-label="Pokémon details" onclick="handleDialogClick(event)"
+      <ul id="pokemonList" class="pokemon-list d-flex flex-wrap gap-3 list-unstyled" aria-label="Pokémon collection">
+      </ul>
+      <div class="load-area d-flex justify-content-center">
+        <button id="loadMoreButton" data-id="load-more-button" type="button" aria-label="Load more Pokémon"
+          onclick="loadPokemon()" disabled>
+          Load more
+        </button>
+      </div>
+    </main>
+  </div>
+  <dialog id="pokemonDialog" data-id="dialog" aria-labelledby="pokemonDialogTitle" onclick="handleDialogClick(event)"
     onclose="resetDialog()">
     <div id="dialogContent" data-id="overlay-pokemon-name" class="dialog-content" onpointermove="moveCollector(event)"
       onpointerleave="resetCollector()"></div>

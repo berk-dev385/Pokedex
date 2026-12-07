@@ -165,10 +165,22 @@ button:not(:disabled):hover {
   padding: 28px 0;
 }
 
+.go-back-button img {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
 #loadingStatus,
 #errorStatus,
 #searchStatus {
   margin-top: 12px;
+}
+
+#searchStatus {
+    text-align: center;
 }
 
 #errorStatus {
@@ -180,12 +192,12 @@ button:not(:disabled):hover {
 }
 
 .pokemon-list {
-  /* Bootstrap: d-flex, flex-wrap, gap-3, list-unstyled. */
-  /* Card width remains controlled by our li rule. */
-  /* gap-3 = 1rem in the default Bootstrap spacing scale. */
   padding: 0;
   margin: 24px 0 0;
-  /* list-unstyled removes markers. */
+}
+
+.pokemon-list.search-mode {
+    justify-content: center;
 }
 
 .pokemon-list li {

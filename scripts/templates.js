@@ -154,8 +154,13 @@ function loadingTemplate() {
 
 function loadMoreTemplate() {
     return `<div class="load-area d-flex justify-content-center">
-        <button id="loadMoreButton" data-id="load-more-button" type="button"
-            aria-label="Load more Pokémon" onclick="loadPokemon()" disabled>Load more</button>
+        <button id="loadMoreButton" data-id="load-more-button" type="button" aria-label="Load more Pokémon" onclick="loadPokemon()" disabled>
+        Load more
+        </button>
+        <button id="goBackButton" type="button" class="go-back-button" aria-label="Go back to collection" onclick="goBackToCollection()" hidden>
+            <img src="assets/icons/go_back.webp" alt="">
+            <span>Go Back</span>
+        </button>
     </div>`;
 }
 

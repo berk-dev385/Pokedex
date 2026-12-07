@@ -97,8 +97,8 @@ function getDialogMarkup(pokemon) {
 }
 
 function getNavigationMarkup() {
-    const prevDisabled = selectedIndex <= 0 ? 'disabled' : '';
-    const nextDisabled = selectedIndex >= visiblePokemon.length - 1 ? 'disabled' : '';
+    const prevDisabled = visiblePokemon.length <= 1 ? 'disabled' : '';
+    const nextDisabled = visiblePokemon.length <= 1 ? 'disabled' : '';
     return navigationTemplate(prevDisabled, nextDisabled);
 }
 

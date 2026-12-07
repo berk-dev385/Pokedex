@@ -130,8 +130,8 @@ function setDetailLoading(value) {
     isDetailLoading = value;
     const previous = document.getElementById('previousPokemon');
     const next = document.getElementById('nextPokemon');
-    previous.disabled = value || selectedIndex <= 0;
-    next.disabled = value || selectedIndex >= visiblePokemon.length - 1;
+    previous.disabled = value || visiblePokemon.length <= 1;
+    next.disabled = value || visiblePokemon.length <= 1;
     syncCardButtons();
     document.getElementById('detailWait').hidden = !value;
     if (!value && selectedIndex === -1 && openedIndex >= 0) {
@@ -165,11 +165,12 @@ function renderDialog() {
     const pokemon = visiblePokemon[selectedIndex];
     const content = document.getElementById('dialogContent');
     const oldPanel = content.querySelector('.dialog-panel');
-    const transform = oldPanel && document.getElementById('pokemonDialog').open
-        ? oldPanel.style.transform : '';
-
+    const transform = oldPanel && document.getElementById('pokemonDialog').open ? oldPanel.style.transform : '';
+    const oldBack = document.getElementById('collectorBack');
+    const keepBack = document.getElementById('pokemonDialog').open && oldBack && !oldBack.hidden;
     content.innerHTML = getDialogMarkup(pokemon);
     content.querySelector('.dialog-panel').style.transform = transform;
+    if (keepBack) flipCollector();
     return loadEvolution(pokemon);
 }
 
@@ -206,14 +207,21 @@ function focusNavigation(direction) {
     const button = document.querySelector('[data-id="' + id + '"]');
     if (button && !button.disabled) {
         button.focus();
-    } else {
+    }
+    else {
         document.querySelector('[data-id="close-dialog-button"]').focus();
     }
 }
 
 async function movePokemon(direction) {
-    const nextIndex = selectedIndex + direction;
-    if (isDetailLoading || nextIndex < 0 || nextIndex >= visiblePokemon.length) return;
+    let nextIndex = selectedIndex + direction;
+    if (isDetailLoading || visiblePokemon.length <= 1) return;
+    if (nextIndex < 0) {
+        nextIndex = visiblePokemon.length - 1;
+    }
+    if (nextIndex >= visiblePokemon.length) {
+        nextIndex = 0;
+    }
     selectedIndex = nextIndex;
     await renderDialog();
     if (document.getElementById('pokemonDialog').open) focusNavigation(direction);

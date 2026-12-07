@@ -4,12 +4,15 @@ const limit = 24;
 let offset = 0;
 let hasMore = true;
 let available = 0;
+let isLoading = false;
+let searchQuery = '';
+let isDetailLoading = false;
+let selectedIndex = -1;
+let openedIndex = -1;
 
 function getPageUrl(size) {
     return apiBase + 'pokemon/?limit=' + size + '&offset=' + offset;
 }
-
-let isLoading = false;
 
 function syncCardButtons() {
     const cards = document.querySelectorAll('[data-id="card"]');
@@ -60,7 +63,7 @@ function renderPokemon() {
     visiblePokemon = getVisiblePokemon();
     let html = '';
     for (let i = 0; i < visiblePokemon.length; i++) {
-        html += cardTemplate(visiblePokemon[i], i);
+        html += getCardMarkup(visiblePokemon[i], i);
     }
     document.getElementById('pokemonList').innerHTML = html;
     syncCardButtons();
@@ -99,8 +102,6 @@ async function loadPokemon() {
     setLoading(false);
 }
 
-let searchQuery = '';
-
 function readSearchInput() {
     return document.getElementById('searchInput').value.trim().toLowerCase();
 }
@@ -115,10 +116,6 @@ function updateSearchInput() {
 function searchPokemon() {
     updateSearchInput();
 }
-
-let isDetailLoading = false;
-let selectedIndex = -1;
-let openedIndex = -1;
 
 function openPokemon(index) {
     if (isLoading || isDetailLoading || index < 0 || index >= visiblePokemon.length) return;
@@ -171,7 +168,7 @@ function renderDialog() {
     const transform = oldPanel && document.getElementById('pokemonDialog').open
         ? oldPanel.style.transform : '';
 
-    content.innerHTML = dialogTemplate(pokemon);
+    content.innerHTML = getDialogMarkup(pokemon);
     content.querySelector('.dialog-panel').style.transform = transform;
     return loadEvolution(pokemon);
 }
@@ -221,6 +218,7 @@ async function movePokemon(direction) {
     await renderDialog();
     if (document.getElementById('pokemonDialog').open) focusNavigation(direction);
 }
+
 function usePlaceholder(image) {
     image.onerror = null;
     image.src = 'assets/images/placeholder.svg';

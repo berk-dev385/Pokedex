@@ -1,127 +1,132 @@
 # BPG | Pokédex
 
-**Obsidian Metallic Edition** — a responsive, API-driven Pokédex built with HTML, CSS, Bootstrap and vanilla JavaScript as part of the Developer Akademie frontend training program.
+**Obsidian Metallic Edition** — a responsive, API-driven Pokédex built with HTML, CSS, Bootstrap and vanilla JavaScript as part of the Developer Akademie frontend training.
 
-The application combines a searchable Pokémon collection with an interactive collector-card detail view, type-specific styling and a visual evolution-family graph.
+Browse the Pokémon collection, search the complete PokéAPI catalogue by name, and open collector cards with base stats and a visual evolution family.
 
 ## Features
 
-- **Pokémon collection:** loads the first 24 Pokémon and requests up to 24 more with each click on **Load more**. The loaded count is displayed, and loading stops when the available collection is exhausted.
-- **Search:** filters already-loaded Pokémon by name from three characters onwards, ignoring case and surrounding whitespace. Clearing the search or entering fewer than three characters restores the loaded collection. The search does not query the entire PokéAPI catalogue.
-- **Collector cards:** display official artwork (when available), names, Pokédex numbers, types and base stats. The detail dialog supports Previous/Next navigation within the currently visible collection.
-- **Obsidian Metallic design:** dark surfaces, metallic accents, type-specific colours and an SVG collector surface with pointer-responsive lighting. Motion effects are reduced where the user's motion preference requires it.
-- **Evolution families:** retrieved on demand when a detail card opens. The Flip card button switches between base stats and a vertical evolution graph with artwork, parent–child connections and an indication of the current species. Branching families and species with no further evolution are supported.
-- **Loading and error states:** Pokéball spinner, status messages, disabled controls during relevant requests, retry options and local image placeholders.
-- **Responsive and accessible controls:** sticky header, scrollable collection, native dialog, keyboard navigation, visible focus, accessible labels and focus restoration.
+- **Collection:** loads 24 Pokémon first and 24 more with each click on **Load more**. A counter shows how many are loaded; loading stops when the catalogue is exhausted.
+- **Global search:** type at least 3 letters. The search is case-insensitive, ignores surrounding whitespace and matches any part of a name (`char` finds Charmander and Charizard). It runs against the **complete** PokéAPI name list, not only the loaded Pokémon. In search mode **Load more** is hidden and **Go Back** returns to the collection. Outdated search requests are discarded.
+- **Collector cards:** a native `<dialog>` with official artwork, Pokédex number, types and base stats. **Previous / Next** cycles through the currently visible list (collection or search results) and wraps around. Close with ×, a click on the backdrop or `Esc`.
+- **Evolution family:** **Flip card** switches from base stats to a vertical evolution graph with artwork and the current species highlighted. Data is requested only when a card opens. Branching families and single-stage Pokémon are handled.
+- **Obsidian Metallic design:** dark surfaces, gold edges, type colours (all 18 types plus `stellar`) and an SVG collector surface whose lighting follows the pointer. Reduced-motion settings are respected.
+- **Loading and error states:** Pokéball spinner, status and error messages, disabled controls during requests, and a local placeholder image if artwork fails.
+- **Accessibility:** semantic HTML, native buttons and dialog, accessible labels, live status regions, visible focus styles, keyboard-operable scroll regions and focus restoration after closing a card.
+- **Legal notice:** a German *Impressum* page (`impressum.html`) linked from the footer.
 
 ## Getting started
 
-1. Clone or download the repository from [GitHub](https://github.com/berk-dev385/Pokedex).
-2. Open the project folder containing `index.html` in Visual Studio Code.
-3. Start a local static web server, for example using the Live Server extension and **Open with Live Server** on `index.html`.
-4. Open the resulting local URL in a modern browser.
+```bash
+git clone https://github.com/berk-dev385/Pokedex.git
+cd Pokedex
+```
 
-No build step, backend, API key or Bootstrap JavaScript bundle is required. Bootstrap CSS is already included locally; an npm installation is not required to run the supplied files. An internet connection is required to retrieve Pokémon data and remote artwork.
+Serve the folder that contains `index.html` with any static web server, for example:
 
-## Technology stack
+- **VS Code:** *Live Server* extension → **Open with Live Server** on `index.html`
+- **Python:** `python -m http.server 8000` → open `http://localhost:8000`
 
-| Technology | Responsibility |
+No build step, backend or API key is needed. Bootstrap CSS is included in `vendor/bootstrap/`, so `npm install` is **not** required to run the app. An internet connection is required for Pokémon data and artwork.
+
+## Tech stack
+
+| Technology | Used for |
 | --- | --- |
-| HTML5 | Semantic application shell and native dialog |
-| CSS3 | Layout, responsive styling, type colours, metallic surfaces and accessibility states |
-| Bootstrap 5.3.9 (CSS only) | Local layout utilities and component styling foundation |
-| Vanilla JavaScript | Initialization, state, rendering, event handlers, API requests and navigation |
-| SVG | Decorative collector surface and lighting effects |
-| PokéAPI | Pokémon, species and evolution-chain data |
+| HTML5 | Page shell, native `<dialog>`, legal notice page |
+| CSS3 | Layout, theme, type colours, metallic surfaces, focus and motion handling |
+| Bootstrap 5.3.9 (CSS only) | Layout utilities, local copy, no Bootstrap JavaScript |
+| Vanilla JavaScript | State, rendering, events, API requests, search, navigation |
+| SVG | Decorative collector surface with pointer-responsive lighting |
+| [PokéAPI](https://pokeapi.co/) | Pokémon, species and evolution-chain data |
 
 ## Project structure
 
 ```text
 Pokedex/
-├── index.html                   # Lightweight application shell
-├── script.js                    # State, initialization and interaction logic
-├── style.css                    # Global layout, typography and theme
+├── index.html                  # Application shell (header, content and dialog are filled by JS)
+├── impressum.html              # Legal notice (German)
+├── script.js                   # State, search, collection loading, dialog and navigation logic
+├── style.css                   # Global layout, typography, theme
 ├── scripts/
-│   ├── api.js                    # API requests, validation and response cache
-│   ├── templates.js              # Reusable HTML templates and rendering helpers
-│   └── collector-material.js     # SVG surface and interactive lighting
+│   ├── helpers.js              # Escaping, URL checks, type classes, markup builders
+│   ├── api.js                  # Requests, validation, response cache, name index, evolution data
+│   ├── collector-material.js   # SVG collector surface and pointer lighting
+│   └── templates.js            # HTML template functions
 ├── styles/
-│   └── components.css            # Cards, spinner, dialog and evolution graph
+│   └── components.css          # Cards, spinner, dialog, evolution graph, type colours
 ├── assets/
-│   ├── icons/logo.webp            # BPG branding
-│   └── images/placeholder.svg    # Local image fallback
-├── vendor/bootstrap/
-│   ├── bootstrap.min.css         # Local Bootstrap stylesheet
-│   ├── bootstrap.min.css.map     # CSS source map
-│   └── LICENSE                  # Bootstrap MIT license
-├── package.json                  # Dependency metadata
-├── package-lock.json             # Dependency version lock
-├── .gitignore
-└── README.md
+│   ├── icons/                  # logo.webp, go_back.webp
+│   └── images/placeholder.svg  # Local image fallback
+├── vendor/bootstrap/           # Local Bootstrap CSS, source map and MIT licence
+├── package.json
+└── package-lock.json
 ```
 
-## Application architecture
+## How it works
 
-The `index.html` file contains the semantic shell, stylesheet references and JavaScript entry points. Static header and collection content is assembled from template functions rather than duplicated in the HTML document. In the reviewed implementation, the shell is 30 lines long.
+The scripts are classic (non-module) scripts that share the global scope, so the load order in `index.html` matters:
+
+`helpers.js` → `api.js` → `collector-material.js` → `templates.js` → `script.js`
+
+`init()` renders the header and collection from templates and then loads the first page of Pokémon.
 
 ```mermaid
 flowchart TD
-    A[index.html] --> B[script.js: init]
-    B --> C[scripts/templates.js]
-    C --> D[Header and collection DOM]
-    B --> E[loadPokemon]
-    E --> F[scripts/api.js]
-    F --> G[PokéAPI]
-    F --> H[In-memory response cache]
-    E --> I[renderPokemon]
-    I --> C
-    D --> J[openPokemon / movePokemon]
-    J --> K[renderDialog]
-    K --> C
-    K --> L[loadEvolution]
-    L --> F
-    L --> M[Evolution graph]
-    C --> N[collector-material.js]
-    N --> O[SVG surface and lighting]
+    A["index.html"] --> B["script.js: init()"]
+    B --> C["templates.js: header + collection"]
+    B --> D["loadPokemon()"]
+    D --> E["api.js: fetchPokemonPage()"]
+    E --> F[("PokéAPI")]
+    E --> G[("responseCache")]
+    D --> H["renderPokemon()"]
+    S["Search input"] --> T["updateSearchInput()"]
+    T --> U["getPokemonNameIndex()"]
+    U --> F
+    T --> V["fetchPokemonMatches()"]
+    V --> E
+    T --> H
+    H --> W["openPokemon() / movePokemon()"]
+    W --> X["renderDialog()"]
+    X --> Y["loadEvolution()"]
+    Y --> E
+    Y --> Z["Evolution graph"]
 ```
 
-`init()` renders the header and collection before the initial data request. The application stores loaded Pokémon separately from the visible search results. The API layer caches successful responses by URL in memory. Evolution artwork is resolved from the default Pokémon variety of each species. Evolution data is retrieved when a detail dialog is rendered, not when every collection card is created.
+**State:** `script.js` keeps the loaded Pokémon (`loadedPokemon`), the currently visible list (`visiblePokemon`), the search query, the search results and request/loading flags separately. `renderPokemon()` always renders whatever `getVisiblePokemon()` returns: search results while a query is active, otherwise the loaded collection.
 
-Templates include HTML escaping for displayed API text and an artwork URL prefix check. These measures are limited application-level safeguards, not a comprehensive security audit.
+**API usage:**
 
-## Accessibility and responsive layout
-
-The application uses native buttons and a native HTML dialog, accessible names, live status regions, visible focus styles and keyboard-operable scroll regions. Escape closes the detail view. Focus returns to the originating card when available; during an outstanding evolution request, restoration is deferred without intentionally overriding a separately selected focus target.
-
-The collector surface is designed to preserve its layout while navigating between Pokémon. The evolution-family graph uses vertical layouts, enlarged artwork and indentation for branches on narrow screens as well as desktop screens.
-
-## Quality assurance
-
-The following checks were independently repeated against the archived implementation `Pokedex(20261205-040944).zip` on 5 December 2026:
-
-| Check | Result |
+| Request | Purpose |
 | --- | --- |
-| Archive CRC integrity | Passed (861 entries) |
-| JavaScript syntax (`node --check`) | Passed (4/4 source files) |
-| Required `data-id` selectors in HTML and templates | All 13 present in source |
-| Additional loading-spinner selector | Present |
-| Local Bootstrap stylesheet and license | Present; CSS version 5.3.9 |
-| HTML application shell | 30 lines |
+| `pokemon/?limit=24&offset=N` | One collection page |
+| `pokemon/{id}` (via result URL) | Details; only the needed fields are cached |
+| `pokemon/?limit=1`, then `pokemon/?limit={count}` | Complete name index for search, loaded once per visit |
+| species and evolution-chain URLs | Evolution family, requested when a card opens |
 
-The project also has a documented earlier Chromium regression run with simulated API data, covering loading, filtering, navigation, collector flip, evolution rendering and focus restoration. That run was reported as 34/34 passed across test cases including viewports of 320 × 534, 375 × 667, 768 × 1024, 1440 × 900 and 1920 × 1080 pixels. The README review did not rerun or independently reproduce those browser results.
+Successful responses are cached in memory by URL for the current visit (not persisted across reloads).
 
-The project's npm test script is a placeholder, not an automated regression suite. Live API availability, actual deployed asset delivery, cross-browser behaviour and screen-reader compatibility still require separate verification. The decorative collector SVG is an explicitly accepted exception to the training project's usual short-function guideline.
+**Safeguards:** requests are only sent to the PokéAPI base URL, artwork is only accepted from the PokéAPI sprites repository (otherwise the local placeholder is used), and API text is HTML-escaped before rendering. These are application-level measures, not a security audit.
+
+## Known limitations
+
+- A broad search term can match many Pokémon. Their details are requested one after another the first time, so very short or common terms can take a while.
+- Evolution data is not retried automatically; the message asks to reopen the card.
+- Data and artwork depend on PokéAPI and its sprite hosting being reachable.
+- There is no automated test suite yet (`npm test` is the default placeholder).
+
+## Git workflow
+
+Work is done on short-lived branches (`feature/…`, `fix/…`, `refactor/…`, `style/…`, `docs/…`, `test/…`, `chore/…`) with [Conventional Commits](https://www.conventionalcommits.org/) such as `feat: …` and `fix: …`.
 
 ## Deployment
 
-This is a static website. Publish the contents of the project root (including `assets/`, `scripts/`, `styles/` and `vendor/bootstrap/`) to the approved static hosting destination. Keep the existing relative paths intact.
-
-**Deployment status:** the implementation and documentation are prepared for handover. The public deployment URL and deployed commit have not yet been verified. This is not a claim that the website is already live.
+The project is a static website. Publish the project root including `assets/`, `scripts/`, `styles/` and `vendor/bootstrap/` to any static host and keep the relative paths unchanged.
 
 ## Credits and licensing
 
-- Developed by **BPG / berk-dev385** as a Developer Akademie frontend learning project.
-- Pokémon data: [PokéAPI](https://pokeapi.co/).
-- Pokémon artwork and sprite sources: [PokéAPI sprites](https://github.com/PokeAPI/sprites). Pokémon and associated names and artwork belong to their respective rights holders. This is an unofficial educational project and is not affiliated with or endorsed by those rights holders.
-- Bootstrap: [Bootstrap](https://getbootstrap.com/), distributed under the MIT license. The bundled license is retained at `vendor/bootstrap/LICENSE`.
-- The package metadata declares ISC; the reviewed archive does not include a separate project-level license file. No additional licensing rights are asserted here for third-party artwork.
+- Developed by **BPG / [berk-dev385](https://github.com/berk-dev385)** as a Developer Akademie frontend learning project.
+- Pokémon data: [PokéAPI](https://pokeapi.co/). Artwork: [PokéAPI sprites](https://github.com/PokeAPI/sprites).
+- Pokémon and associated names and artwork belong to their respective rights holders. This is an unofficial educational project and is not affiliated with or endorsed by them.
+- Bootstrap: [MIT licence](vendor/bootstrap/LICENSE).
+- `package.json` declares ISC; there is no separate project-level `LICENSE` file yet. No licensing rights are asserted for third-party artwork.

@@ -94,6 +94,12 @@ function renderSearchStatus() {
     }
 }
 
+function syncCollectionButtons() {
+    document.getElementById('loadMoreButton').hidden = !!searchQuery;
+    document.getElementById('goBackButton').hidden = !searchQuery;
+    document.getElementById('loadMoreButton').disabled = isLoading || !hasMore || !!searchQuery;
+}
+
 function renderPokemon() {
     visiblePokemon = getVisiblePokemon();
     let html = '';
@@ -101,11 +107,12 @@ function renderPokemon() {
         html += getCardMarkup(visiblePokemon[i], i);
     }
     document.getElementById('pokemonList').innerHTML = html;
+    document.getElementById('pokemonList').classList.toggle('search-mode', !!searchQuery);
     syncCardButtons();
     renderSearchStatus();
     const countText = searchQuery ? visiblePokemon.length + ' Pokémon found' : offset + ' Pokémon';
     document.getElementById('countLabel').textContent = searchState === 'loading' || searchState === 'error' ? '' : countText;
-    document.getElementById('loadMoreButton').disabled = isLoading || !hasMore || !!searchQuery;
+    syncCollectionButtons();
 }
 
 function showLoadError(message) {
@@ -158,6 +165,12 @@ function updateSearchInput() {
 
 function searchPokemon() {
     updateSearchInput();
+}
+
+function goBackToCollection() {
+    document.getElementById('searchInput').value = '';
+    updateSearchInput();
+    document.getElementById('searchInput').focus();
 }
 
 function openPokemon(index) {

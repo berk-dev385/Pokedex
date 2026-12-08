@@ -107,3 +107,30 @@ function getEvolutionNodeMarkup(record, pokemon, children) {
     const current = record.node.species.url === pokemon.species.url ? ' aria-current="true"' : '';
     return evolutionNodeTemplate(name, current, record.artwork, children ? evolutionChildrenTemplate(children) : '');
 }
+
+function getEvolutionPokemonList(nodes, pokemon) {
+    const list = [];
+    for (let i = 0; i < nodes.length; i++) {
+        const record = nodes[i];
+        if (record.node.species.url === pokemon.species.url) {
+            list.push(pokemon);
+        } else if (record.pokemon) {
+            list.push(record.pokemon);
+        }
+    }
+    return list;
+}
+
+function getEvolutionIndex(list, pokemon) {
+    for (let i = 0; i < list.length; i++) {
+        if (list[i].species.url === pokemon.species.url) return i;
+    }
+    return -1;
+}
+
+function getWrappedIndex(index, direction, length) {
+    const nextIndex = index + direction;
+    if (nextIndex < 0) return length - 1;
+    if (nextIndex >= length) return 0;
+    return nextIndex;
+}

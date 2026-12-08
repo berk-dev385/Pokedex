@@ -83,23 +83,22 @@ function getDefaultPokemonUrl(species) {
     return null;
 }
 
-async function getEvolutionArtwork(node) {
+async function getEvolutionPokemon(node) {
     try {
         const species = await getCachedJson(node.species.url);
         const url = getDefaultPokemonUrl(species);
-        const pokemon = url ? await getPokemon(url) : null;
-        if (pokemon) return getImageUrl(pokemon);
+        return url ? await getPokemon(url) : null;
     } catch (error) {
-        return 'assets/images/placeholder.svg';
+        return null;
     }
-    return 'assets/images/placeholder.svg';
 }
 
 async function getEvolutionNodes(chain) {
     const nodes = [{ node: chain, parentIndex: -1 }];
     for (let i = 0; i < nodes.length; i++) {
         const record = nodes[i];
-        record.artwork = await getEvolutionArtwork(record.node);
+        record.pokemon = await getEvolutionPokemon(record.node);
+        record.artwork = record.pokemon ? getImageUrl(record.pokemon) : 'assets/images/placeholder.svg';
         for (let j = 0; j < record.node.evolves_to.length; j++) {
             nodes.push({ node: record.node.evolves_to[j], parentIndex: i });
         }

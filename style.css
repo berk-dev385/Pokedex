@@ -243,3 +243,24 @@ body.dialog-open {
     padding-left: 20px;
     margin: 0;
 }
+
+.site-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 24px;
+    border-top: 1px solid var(--edge);
+    background: linear-gradient(145deg, #07080b, #292a31, #0c0d10);
+    color: var(--text);
+}
+
+.site-footer a {
+    color: var(--edge);
+}
+
+.site-footer a:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+}

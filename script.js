@@ -6,6 +6,9 @@ let hasMore = true;
 let available = 0;
 let isLoading = false;
 let searchQuery = '';
+let globalSearchResults = [];
+let searchRequestId = 0;
+let searchState = 'idle';
 let isDetailLoading = false;
 let selectedIndex = -1;
 let openedIndex = -1;
@@ -24,7 +27,7 @@ function syncCardButtons() {
 function setLoading(value) {
     isLoading = value;
     document.getElementById('loadingStatus').hidden = !value;
-    document.getElementById('loadMoreButton').disabled = value || !hasMore;
+    document.getElementById('loadMoreButton').disabled = value || !hasMore || !!searchQuery;
     document.getElementById('pokemonList').setAttribute('aria-busy', '' + value);
     syncCardButtons();
 }
@@ -43,20 +46,52 @@ function containsText(text, query) {
     return false;
 }
 
-function getVisiblePokemon() {
+function getPokemonNameMatches(index, query) {
     const matches = [];
-    for (let i = 0; i < loadedPokemon.length; i++) {
-        const pokemon = loadedPokemon[i];
-        if (!searchQuery || containsText(pokemon.name.toLowerCase(), searchQuery)) {
-            matches.push(pokemon);
+    for (let i = 0; i < index.length; i++) {
+        if (containsText(index[i].name.toLowerCase(), query)) {
+            matches.push(index[i]);
         }
     }
     return matches;
 }
 
+async function fetchGlobalSearch(query, requestId) {
+    const index = await getPokemonNameIndex();
+    if (requestId !== searchRequestId || !index) return null;
+    const matches = getPokemonNameMatches(index, query);
+    return await fetchPokemonMatches(matches);
+}
+
+async function runGlobalSearch(query, requestId) {
+    try {
+        const results = await fetchGlobalSearch(query, requestId);
+        applyGlobalSearch(results, requestId);
+    } catch (error) {
+        applyGlobalSearch(null, requestId);
+    }
+}
+
+function applyGlobalSearch(results, requestId) {
+    if (requestId !== searchRequestId) return;
+    globalSearchResults = results || [];
+    searchState = results ? 'success' : 'error';
+    renderPokemon();
+}
+
+function getVisiblePokemon() {
+    return searchQuery ? globalSearchResults : loadedPokemon;
+}
+
 function renderSearchStatus() {
     const status = document.getElementById('searchStatus');
-    status.innerHTML = searchQuery && !visiblePokemon.length ? notFoundTemplate() : '';
+    if (searchState === 'loading') {
+        status.textContent = 'Searching Pokémon...';
+    } else if (searchState === 'error') {
+        status.textContent = 'Search failed. Please try again.';
+    } else {
+        status.innerHTML = searchQuery && !visiblePokemon.length ? notFoundTemplate() : '';
+    }
 }
 
 function renderPokemon() {
@@ -68,7 +103,9 @@ function renderPokemon() {
     document.getElementById('pokemonList').innerHTML = html;
     syncCardButtons();
     renderSearchStatus();
-    document.getElementById('countLabel').textContent = (searchQuery ? visiblePokemon.length + ' of ' : '') + offset + ' Pokémon';
+    const countText = searchQuery ? visiblePokemon.length + ' Pokémon found' : offset + ' Pokémon';
+    document.getElementById('countLabel').textContent = searchState === 'loading' || searchState === 'error' ? '' : countText;
+    document.getElementById('loadMoreButton').disabled = isLoading || !hasMore || !!searchQuery;
 }
 
 function showLoadError(message) {
@@ -88,7 +125,7 @@ function applyPokemonPage(page) {
 }
 
 async function loadPokemon() {
-    if (isLoading || !hasMore) return;
+    if (isLoading || !hasMore || searchQuery) return;
     setLoading(true);
     showLoadError('');
     try {
@@ -109,8 +146,14 @@ function readSearchInput() {
 function updateSearchInput() {
     const value = readSearchInput();
     document.getElementById('searchButton').disabled = value.length < 3;
-    searchQuery = value.length >= 3 ? value : '';
+    const query = value.length >= 3 ? value : '';
+    if (query === searchQuery && searchState !== 'error') return;
+    searchRequestId += 1;
+    searchQuery = query;
+    globalSearchResults = [];
+    searchState = searchQuery ? 'loading' : 'idle';
     renderPokemon();
+    if (searchQuery) runGlobalSearch(searchQuery, searchRequestId);
 }
 
 function searchPokemon() {

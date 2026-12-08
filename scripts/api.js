@@ -1,6 +1,17 @@
 const apiBase = 'https://pokeapi.co/api/v2/';
 
 const responseCache = {};
+let pokemonNameIndex = null;
+
+async function getPokemonNameIndex() {
+    if (pokemonNameIndex) return pokemonNameIndex;
+    const page = await requestJson(apiBase + 'pokemon/?limit=1&offset=0');
+    if (!page || !page.count) return null;
+    const index = await requestJson(apiBase + 'pokemon/?limit=' + page.count + '&offset=0');
+    if (!index || !index.results || index.next || index.results.length !== index.count) return null;
+    pokemonNameIndex = index.results;
+    return pokemonNameIndex;
+}
 
 async function requestJson(url) {
     if (!hasPrefix(url, apiBase)) return null;
@@ -51,6 +62,16 @@ async function getPokemon(url) {
         sprites: { front_default: item.sprites.front_default, other: item.sprites.other }
     };
     return responseCache[url];
+}
+
+async function fetchPokemonMatches(matches) {
+    const pokemon = [];
+    for (let i = 0; i < matches.length; i++) {
+        const item = await getPokemon(matches[i].url);
+        if (!item) return null;
+        pokemon.push(item);
+    }
+    return pokemon;
 }
 
 function getDefaultPokemonUrl(species) {

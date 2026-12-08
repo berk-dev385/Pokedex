@@ -715,3 +715,17 @@ body {
     scrollbar-color: var(--edge) var(--background);
     scrollbar-width: auto;
 }
+
+div.collection-scroll {
+    display: flex;
+    flex-direction: column;
+}
+
+.collection-scroll > .content {
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.collection-scroll > .site-footer {
+    flex-shrink: 0;
+}

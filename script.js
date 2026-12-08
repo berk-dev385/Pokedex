@@ -12,6 +12,9 @@ let searchState = 'idle';
 let isDetailLoading = false;
 let selectedIndex = -1;
 let openedIndex = -1;
+let evolutionPokemon = [];
+let evolutionIndex = -1;
+
 
 function getPageUrl(size) {
     return apiBase + 'pokemon/?limit=' + size + '&offset=' + offset;
@@ -182,12 +185,17 @@ function openPokemon(index) {
     document.getElementById('pokemonDialog').showModal();
 }
 
+function syncNavigationButtons() {
+    const back = document.getElementById('collectorBack');
+    const count = back && !back.hidden ? evolutionPokemon.length : visiblePokemon.length;
+    const disabled = isDetailLoading || count <= 1;
+    document.getElementById('previousPokemon').disabled = disabled;
+    document.getElementById('nextPokemon').disabled = disabled;
+}
+
 function setDetailLoading(value) {
     isDetailLoading = value;
-    const previous = document.getElementById('previousPokemon');
-    const next = document.getElementById('nextPokemon');
-    previous.disabled = value || visiblePokemon.length <= 1;
-    next.disabled = value || visiblePokemon.length <= 1;
+    syncNavigationButtons();
     syncCardButtons();
     document.getElementById('detailWait').hidden = !value;
     if (!value && selectedIndex === -1 && openedIndex >= 0) {
@@ -202,14 +210,20 @@ function showEvolution(html) {
     }
 }
 
+function syncEvolutionState(nodes, pokemon) {
+    if (selectedIndex < 0 || !document.getElementById('pokemonDialog').open) return;
+    evolutionPokemon = getEvolutionPokemonList(nodes, visiblePokemon[selectedIndex]);
+    evolutionIndex = getEvolutionIndex(evolutionPokemon, pokemon);
+}
+
 async function loadEvolution(pokemon) {
     setDetailLoading(true);
     try {
         const evolution = await fetchEvolution(pokemon);
         if (!evolution || !evolution.chain) return showEvolution(evolutionErrorTemplate());
         const nodes = await getEvolutionNodes(evolution.chain);
-        const html = evolutionGraphTemplate(nodes, pokemon);
-        showEvolution(html + (nodes.length === 1 ? '<p>No further evolution.</p>' : ''));
+        syncEvolutionState(nodes, pokemon);
+        showEvolution(evolutionGraphTemplate(nodes, pokemon) + (nodes.length === 1 ? '<p>No further evolution.</p>' : ''));
     } catch (error) {
         showEvolution(evolutionErrorTemplate());
     } finally {
@@ -217,13 +231,15 @@ async function loadEvolution(pokemon) {
     }
 }
 
-function renderDialog() {
-    const pokemon = visiblePokemon[selectedIndex];
+function renderDialog(evolution) {
+    const pokemon = evolution || visiblePokemon[selectedIndex];
     const content = document.getElementById('dialogContent');
     const oldPanel = content.querySelector('.dialog-panel');
     const transform = oldPanel && document.getElementById('pokemonDialog').open ? oldPanel.style.transform : '';
     const oldBack = document.getElementById('collectorBack');
     const keepBack = document.getElementById('pokemonDialog').open && oldBack && !oldBack.hidden;
+    evolutionPokemon = [];
+    evolutionIndex = -1;
     content.innerHTML = getDialogMarkup(pokemon);
     content.querySelector('.dialog-panel').style.transform = transform;
     if (keepBack) flipCollector();
@@ -269,16 +285,21 @@ function focusNavigation(direction) {
     }
 }
 
+async function moveEvolution(direction) {
+    if (isDetailLoading || evolutionPokemon.length <= 1) return;
+    if (evolutionIndex < 0) return;
+    evolutionIndex = getWrappedIndex(evolutionIndex, direction, evolutionPokemon.length);
+    await renderDialog(evolutionPokemon[evolutionIndex]);
+    if (document.getElementById('pokemonDialog').open) focusNavigation(direction);
+}
+
 async function movePokemon(direction) {
-    let nextIndex = selectedIndex + direction;
-    if (isDetailLoading || visiblePokemon.length <= 1) return;
-    if (nextIndex < 0) {
-        nextIndex = visiblePokemon.length - 1;
+    if (isDetailLoading) return;
+    if (!document.getElementById('collectorBack').hidden) {
+        return moveEvolution(direction);
     }
-    if (nextIndex >= visiblePokemon.length) {
-        nextIndex = 0;
-    }
-    selectedIndex = nextIndex;
+    if (visiblePokemon.length <= 1) return;
+    selectedIndex = getWrappedIndex(selectedIndex, direction, visiblePokemon.length);
     await renderDialog();
     if (document.getElementById('pokemonDialog').open) focusNavigation(direction);
 }
@@ -295,11 +316,13 @@ function flipCollector() {
     front.hidden = showBack;
     back.hidden = !showBack;
     document.getElementById('collectorFlip').setAttribute('aria-pressed', '' + showBack);
+    syncNavigationButtons();
 }
 
 function init() {
     document.querySelector('.site-header').innerHTML = headerTemplate();
     document.querySelector('[data-id="content"]').innerHTML = collectionTemplate();
+    document.querySelector('.site-footer--motto').innerHTML = footerTemplate('impressum.html', 'Impressum');
     loadPokemon();
 }
 

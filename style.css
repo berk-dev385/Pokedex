@@ -264,3 +264,29 @@ body.dialog-open {
     outline: 2px solid var(--focus);
     outline-offset: 3px;
 }
+
+.site-footer--motto > p:first-child,
+.site-footer--motto > a {
+    flex: 1;
+}
+
+.site-footer--motto > a {
+    text-align: right;
+}
+
+.footer-motto {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 18px;
+    font-style: italic;
+    letter-spacing: 0.5px;
+    color: var(--edge);
+    text-align: center;
+}
+
+@media (max-width: 680px) {
+    .footer-motto {
+        order: -1;
+        width: 100%;
+        font-size: 16px;
+    }
+}

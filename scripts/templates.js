@@ -176,3 +176,9 @@ function collectionTemplate() {
     <ul id="pokemonList" class="pokemon-list d-flex flex-wrap gap-3 list-unstyled" aria-label="Pokémon collection"></ul>
     ${loadMoreTemplate()}`;
 }
+
+function footerTemplate(linkHref, linkText) {
+    return `<p>BPG | Pokédex</p>
+        <p class="footer-motto">Intelligence is nothing without control</p>
+        <a href="${linkHref}">${linkText}</a>`;
+}

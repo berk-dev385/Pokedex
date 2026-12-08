@@ -709,3 +709,9 @@ body {
     outline: 2px solid var(--focus);
     outline-offset: -2px;
 }
+
+.collection-scroll,
+.detail-body {
+    scrollbar-color: var(--edge) var(--background);
+    scrollbar-width: auto;
+}
